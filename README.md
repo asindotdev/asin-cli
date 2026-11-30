@@ -9,7 +9,7 @@ Every documented endpoint is a command — **11 commands** — and `request` rea
 ## Requirements
 
 - Node.js 20 or newer
-- a Asin [API key](https://www.asin.dev/app)
+- an Asin [API key](https://www.asin.dev/app)
 
 ## Install
 
@@ -96,7 +96,7 @@ asin search-amazon --query 'wireless earbuds' | jq .
 | `list-products`    | GET `/products`             | Your watchlist, newest first, with each product's latest state and its recent prices (trend). Filter with asin (and mar… |
 | `search-amazon`    | GET `/search`               | Amazon search results (up to 60, sponsored included), to find the ASIN of a product. Free, limited to 30 searches per h… |
 | `track-product`    | POST `/products`            | Adds an ASIN, an Amazon link or a short link (amzn.to, a.co…) to your watchlist. The first check runs in the background… |
-| `update-product`   | PATCH `/products/{id}`      | Target price, drop alerts, check interval, or pause. Send only what changes.                                             |
+| `update-product`   | PATCH `/products/{id}`      | Target price, drop alerts, check interval, or pause. Send only what changes. On the free plan, alerts (price drop, back… |
 
 ## Built on the SDK
 
@@ -115,6 +115,10 @@ The CLI uses the official [Node.js SDK](https://github.com/asindotdev/asin-node)
 | Java       | [`asin-java`](https://github.com/asindotdev/asin-java)            | build from source, see its README      |
 | CLI        | [`@asindev/cli`](https://www.npmjs.com/package/@asindev/cli)      | `npm install -g @asindev/cli`          |
 | MCP server | [`@asindev/mcp`](https://www.npmjs.com/package/@asindev/mcp)      | `npx -y @asindev/mcp`                  |
+
+## Trademarks
+
+Amazon® is a trademark of Amazon.com, Inc. or its affiliates. Asin is not affiliated with, endorsed or sponsored by Amazon.
 
 ## License
 

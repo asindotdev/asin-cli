@@ -95,7 +95,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET"],
     summary: "Plan and remaining credits",
     description:
-      "Your plan, the credits left (monthly allowance and packs), how many products you track and the credits they use per month.",
+      "Your plan, the credits left (monthly allowance and packs), how many products you track and the credits they use per month, the credits each alert email costs, the days of history you can read and, on the free plan, the API and MCP requests…",
     params: [],
   },
   {
@@ -137,7 +137,8 @@ export const COMMANDS: readonly CommandDefinition[] = [
         name: "days",
         type: "integer",
         required: false,
-        description: "History period in days",
+        description:
+          "History period in days. The free plan reads the last 30: history_days says which period was returned.",
         default: 90,
       },
     ],
@@ -198,7 +199,8 @@ export const COMMANDS: readonly CommandDefinition[] = [
         name: "days",
         type: "integer",
         required: false,
-        description: "History period in days",
+        description:
+          "History period in days. The free plan reads the last 30: history_days says which period was returned.",
         default: 90,
       },
     ],
@@ -340,7 +342,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "number",
         required: false,
         description:
-          "Email the owner when the price goes at or below this amount. null removes it.",
+          "Email the owner when the price goes at or below this amount (on the free plan, for the first 5 products with an alert). null removes it.",
       },
       {
         name: "interval_minutes",
@@ -366,7 +368,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["PATCH"],
     summary: "Change alerts and checks",
     description:
-      "Target price, drop alerts, check interval, or pause. Send only what changes.",
+      "Target price, drop alerts, check interval, or pause. Send only what changes. On the free plan, alerts (price drop, back in stock, target price) email for the first 5 products added among the active ones with an alert set; the others stay t…",
     params: [
       {
         name: "id",
@@ -379,7 +381,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "number",
         required: false,
         description:
-          "Email the owner when the price goes at or below this amount. null removes it.",
+          "Email the owner when the price goes at or below this amount (on the free plan, for the first 5 products with an alert). null removes it.",
       },
       {
         name: "interval_minutes",
@@ -394,7 +396,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "boolean",
         required: false,
         description:
-          "Email when the price drops or the product is back in stock",
+          "Email when the price drops or the product is back in stock (on the free plan, for the first 5 products with an alert)",
       },
       {
         name: "paused",
