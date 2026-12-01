@@ -105,7 +105,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET"],
     summary: "Price history of any ASIN",
     description:
-      "Every price Asin read for an ASIN on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A history of more than 5000 points is thinned evenly, keeping its first and last poi…",
+      "Every price Asin read for an ASIN on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A price the store gave in another currency than the marketplace's isn't part of it.…",
     params: [
       {
         name: "asin",
@@ -314,7 +314,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
         name: "product",
         type: "string",
         required: true,
-        description: "ASIN (B09DFCB66S) or Amazon product link",
+        description: "ASIN (B09DFCB66S) or Amazon product link.",
       },
       {
         name: "marketplace",
@@ -389,7 +389,6 @@ export const COMMANDS: readonly CommandDefinition[] = [
         required: false,
         description:
           "Minutes between two checks (1440 = daily). Checks faster than daily need a plan or a credit pack: every 60 minutes with a pack or Starter, 30 with Pro, 5 with Business.",
-        default: 1440,
       },
       {
         name: "alert_on_drop",
